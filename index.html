@@ -63,6 +63,30 @@ p{margin:0 0 10px;color:var(--mut);line-height:1.4}
 .seg .mus.mon{opacity:1;background:color-mix(in srgb,var(--gain) 30%,transparent)}
 .mp{margin:12px 0;border-radius:20px;overflow:hidden;max-width:360px;background:#000;box-shadow:0 0 0 4px #fff,0 6px 0 4px rgba(109,94,240,.3)}
 .mp iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0}
+html{font-size:clamp(16px,calc(9.5px + 1.35vmin),24px)}
+body{max-width:min(100%,29rem);padding-bottom:3rem}
+body.h{max-width:min(100%,72rem)}
+h1{font-size:1.95rem;margin:1.1rem 0 .5rem}.h h1{font-size:1.4rem;margin:.5rem 0 .3rem}
+.bar{padding:.75rem .9rem;margin:.65rem 0;border-radius:1.6rem}.h .bar{padding:.6rem .9rem;gap:.9rem}
+.row{gap:.5rem}.k{padding:.4rem .25rem;border-radius:.8rem}.k b{font-size:1.5rem}.h .k b{font-size:1.3rem}.k span{font-size:.78rem}
+.mas{gap:.65rem;margin-top:.65rem;padding:.5rem .65rem;border-radius:1.25rem}
+.face{font-size:2.75rem}.h .face{font-size:2.3rem}
+#msg{font-size:.95rem;min-height:2.6rem}
+.ctl{gap:.65rem;margin:.75rem 0;font-size:.95rem}
+.seg{gap:.4rem;padding:.3rem;margin:.55rem 0;border-radius:1.4rem}
+.seg button{padding:.75rem .4rem;font-size:1rem;border-radius:1.1rem}.h .seg button{padding:.55rem .4rem}
+.seg .mus{width:3.5rem;font-size:1.4rem}
+.btns{gap:.5rem;margin-top:.75rem}.btns button{padding:1rem .4rem;font-size:1.05rem;border-radius:1.4rem}.h .btns button{padding:.75rem .4rem}
+.addrow{gap:.5rem;margin-top:.9rem}.addrow button{padding:.9rem .4rem;font-size:1rem;border-radius:1.4rem}
+.pk{margin-top:.75rem;padding:.65rem;border-radius:1.4rem}.pk input{font-size:1.1rem;padding:.65rem;border-radius:.9rem}
+.grid button{font-size:1.75rem}
+.foot{margin-top:.9rem;font-size:.9rem}
+.mp{max-width:22.5rem}
+.tl{height:33rem;margin-top:.4rem;border-radius:1.75rem}.h .tl{height:clamp(12rem,32vh,26rem)}
+.hr{font-size:.75rem}.ideal i{font-size:.75rem}.blk small,.grip{font-size:.85rem}.gain,.lost{font-size:.875rem}
+.tl .dec{font-size:1.9rem}
+.h .gain,.h .blk,.h .lost{top:1.9rem;bottom:.5rem}.h .ideal i{top:2rem}
+@media (min-height:620px){.h p{display:block}}
 .blk{text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .blk small{font-size:13px;font-weight:800}
 .grip{font-size:13px;opacity:.9;text-align:center}
@@ -162,7 +186,7 @@ function place(el,s,l){
 }
 function setMode(){
   H=innerWidth>innerHeight;document.body.classList.toggle('h',H);
-  PX=H?tl.clientWidth/24:22;
+  PX=(H?tl.clientWidth:tl.clientHeight)/24;
   labs.forEach(function(d,i){var s=i*2*PX;
     if(H){d.style.left=s+'px';d.style.top='6px';d.style.transform=i==0?'translateX(4px)':(i==12?'translateX(calc(-100% - 4px))':'translateX(-50%)')}
     else{d.style.left='8px';d.style.top=s+'px';d.style.transform='translateY(-50%)'}
@@ -189,7 +213,7 @@ function render(){
   $('face').textContent=FACES.find(function(f){return g<=f[0]})[1];
 }
 var p0,b0,d0,w0,md;
-blk.addEventListener('pointerdown',function(e){var r=blk.getBoundingClientRect(),a=H?e.clientX-r.left:e.clientY-r.top,n=H?r.width:r.height;md=a<22?'a':(n-a<22?'z':'m');p0=H?e.clientX:e.clientY;b0=bed;d0=dur;w0=WA;if(md=='m'&&mode!='aula')blk.classList.add('mv');blk.setPointerCapture(e.pointerId)});
+blk.addEventListener('pointerdown',function(e){var r=blk.getBoundingClientRect(),a=H?e.clientX-r.left:e.clientY-r.top,n=H?r.width:r.height;var E=22*parseFloat(getComputedStyle(document.documentElement).fontSize)/16;md=a<E?'a':(n-a<E?'z':'m');p0=H?e.clientX:e.clientY;b0=bed;d0=dur;w0=WA;if(md=='m'&&mode!='aula')blk.classList.add('mv');blk.setPointerCapture(e.pointerId)});
 blk.addEventListener('pointermove',function(e){
   if(p0==null)return;
   var d=((H?e.clientX:e.clientY)-p0)/PX,sn=function(x){return Math.round(x*4)/4};
