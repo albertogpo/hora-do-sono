@@ -29,7 +29,7 @@ No topo, dois botões trocam o modo do dia:
 
 ### 🎮 Os números
 
-Quatro cards mostram, em tempo real: hora de dormir, hora de acordar, **noite ganha** (o tanto que ela enrolou depois da hora certa) e **dia perdido** (ou sono perdido, no dia de aula). A linha branca tracejada marca a **hora certa** de ir dormir.
+Quatro cards mostram, em tempo real: hora de dormir, hora de acordar, **horas de sono** e **dia perdido** (ou sono perdido, no dia de aula). A linha branca tracejada marca a **hora certa** de ir dormir.
 
 ### 😴 A carinha
 
@@ -57,7 +57,7 @@ O céu vem com vários emojis (sol, lua, estrelas, nuvem, arco-íris, borboleta�
 
 ### 🎵 Música de fundo
 
-Uma canção de ninar toca ao primeiro toque na tela, e o botão 🎵 liga e desliga. O player do YouTube fica visível enquanto a música toca.
+Uma canção de ninar toca ao primeiro toque na tela, e o botão 🎵 liga e desliga. O player do YouTube, pequeno, aparece no fim da página enquanto a música toca.
 
 ### 📱 Modo deitado
 
