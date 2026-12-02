@@ -83,6 +83,8 @@ h1{font-size:1.95rem;margin:1.1rem 0 .5rem}.h h1{font-size:1.4rem;margin:.5rem 0
 .foot{margin-top:.9rem;font-size:.9rem}
 .mp{width:200px;max-width:100%;margin:3rem auto 1rem;border-radius:1rem;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(109,94,240,.3)}
 .mp iframe{width:100%;height:200px;aspect-ratio:auto;min-height:0}
+.mt{flex:1;min-width:0}
+.warn{margin-top:.35rem;padding:.35rem .6rem;border-radius:.9rem;background:rgba(255,95,109,.2);font-weight:800;font-size:.85rem;line-height:1.25}
 .tl{height:33rem;margin-top:.4rem;border-radius:1.75rem}.h .tl{height:clamp(12rem,32vh,26rem)}
 .hr{font-size:.75rem}.ideal i{font-size:.75rem}.blk small,.grip{font-size:.85rem}.gain,.lost{font-size:.875rem}
 .tl .dec{font-size:1.9rem}
@@ -144,12 +146,12 @@ h1{font-size:1.95rem;margin:1.1rem 0 .5rem}.h h1{font-size:1.4rem;margin:.5rem 0
     <div class="k s"><b id="tGain">--</b><span>😴 horas de sono</span></div>
     <div class="k l"><b id="tLost">--</b><span id="lLost">😢 dia perdido</span></div>
   </div>
-  <div class="mas"><div class="face" id="face">🥳</div><div id="msg"></div></div>
+  <div class="mas"><div class="face" id="face">🥳</div><div class="mt"><div id="msg"></div><div id="warn" class="warn" hidden></div></div></div>
 </div>
 
 <div class="ctlrow">
 <div class="ctl" id="ctlW" hidden><span>Acordo às</span><input id="wk" type="range" min="5" max="9" step="0.25" value="7"><b id="wkT">07:00</b></div>
-<div class="ctl" id="ctlD"><span>Eu durmo</span><input id="dur" type="range" min="8" max="12" step="0.5" value="10.5"><b id="durT">9h</b></div>
+<div class="ctl" id="ctlD"><span>Eu durmo</span><input id="dur" type="range" min="6" max="12" step="0.5" value="10.5"><b id="durT">9h</b></div>
 <div class="btns">
   <button class="b1" id="early">Dormir na hora 😴</button>
   <button class="b2" id="late">Enrolar muito 📱</button>
@@ -174,7 +176,7 @@ h1{font-size:1.95rem;margin:1.1rem 0 .5rem}.h h1{font-size:1.4rem;margin:.5rem 0
 
 <script>
 (function(){
-var PX=22,H=false,tl=document.getElementById('tl'),dur=10.5,WK=12.5,D0=16,WA=13,IDEAL=10.5,mode='livre',saved={aula:{bed:2.5,dur:10.5}},bed=2,labs=[],FACES=[[.25,'🥳'],[1,'😊'],[2,'🙂'],[3,'🥱'],[4,'😫'],[99,'😭']],MSGS=['','Só mais um pouquinho… 😊','Ainda tá tudo bem 🙂, mas cuidado!','Ai, que soninho… 🥱','Tô muito cansada… 😫','Buáaa! 😭 Meu dia foi embora!'],MSGA=['','Dormi um pouquinho menos, mas tudo bem 😊','Dormi menos, mas ainda tá ok 🙂. Cuidado!','Ai, amanhã vou acordar com muito sono… 🥱','Tô muito cansada… amanhã na aula vai ser difícil! 😫','Buáaa! 😭 Dormi pouco demais, tô exausta!'];
+var PX=22,H=false,tl=document.getElementById('tl'),dur=10.5,WK=12.5,D0=16,WA=13,IDEAL=10.5,mode='livre',saved={aula:{bed:2.5,dur:10.5}},bed=2,labs=[],FACES=[[.25,'🥳'],[1,'😊'],[2,'🙂'],[3,'🥱'],[4,'😫'],[99,'😭']],MSGS=['','Só mais um pouquinho… 😊','Ainda tá tudo bem 🙂, mas cuidado!','Ai, que soninho… 🥱','Tô muito cansada… 😫','Buáaa! 😭 Meu dia foi embora!'],MSGA=['','Dormi um pouquinho menos, mas tudo bem 😊','Dormi menos, mas ainda tá ok 🙂. Cuidado!','Ai, amanhã vou acordar com muito sono… 🥱','Tô muito cansada… amanhã na aula vai ser difícil! 😫','Buáaa! 😭 Dormi pouco demais, tô exausta!'],FACESL=[[.25,'🥳'],[1,'😊'],[2,'😕'],[3,'😟'],[4,'😢'],[99,'😭']],MSGL=['Dia inteiro pela frente! 🎉','Já perdi um pouquinho do dia… 😊','Ai, o dia tá passando! 😕','Perdi a manhã quase toda… 😟','Já é quase hora do almoço! 😢','Buáaa! O dia foi embora! 😭'];
 var $=function(id){return document.getElementById(id)};
 function clock(h){var m=Math.round((18*60+h*60)%1440);if(m<0)m+=1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function span(h){var m=Math.round(h*60),a=Math.floor(m/60),b=m%60;return b?a+'h'+String(b).padStart(2,'0'):a+'h'}
@@ -182,6 +184,7 @@ function mk(c,h){var e=document.createElement('div');e.className=c;e.innerHTML=h
 for(var i=0;i<=12;i++){var d=mk('hr',clock(i*2).slice(0,2)+'h');d.style.color=i<6?'#cfcaff':'#7a5a00';labs.push(d)}
 var ideal=mk('ideal','<i></i>'),gain=mk('gain',''),blk=mk('blk','<small></small><div class="grip">👆 arraste! (ou puxe as pontas)</div><small></small>'),lost=mk('lost','');
 blk.insertAdjacentHTML('beforeend','<i class="hd a"></i><i class="hd z"></i>');
+function hueDur(d){return d>=10.5?140:(d>=9?Math.round(55+(d-9)/1.5*85):Math.max(0,Math.round((d-7.5)/1.5*55)))}
 function place(el,s,l){
   if(H){el.style.left=s*PX+'px';el.style.width=l*PX+'px';el.style.top='';el.style.height=''}
   else{el.style.top=s*PX+'px';el.style.height=l*PX+'px';el.style.left='';el.style.width=''}
@@ -200,7 +203,7 @@ function render(){
   var idealBed=aula?WA-IDEAL:WK-dur,wake=bed+dur,g=bed-idealBed,l=aula?0:Math.max(0,wake-D0);
   place(ideal,idealBed,0);ideal.firstChild.textContent='hora certa '+clock(idealBed);
   place(blk,bed,dur);
-  if(aula){var tt=Math.min(1,Math.max(0,g/4)),hh=Math.round(140*(1-tt));blk.style.background='linear-gradient(hsl('+hh+',72%,40%),hsl('+hh+',75%,52%))'}else blk.style.background='';
+  var hh=aula?Math.round(140*(1-Math.min(1,Math.max(0,g/4)))):hueDur(dur);blk.style.background='linear-gradient(hsl('+hh+',72%,40%),hsl('+hh+',75%,52%))';$('tGain').parentNode.style.background='hsla('+hh+',70%,45%,.22)';
   blk.children[0].textContent='😴 dorme '+clock(bed);blk.children[2].textContent='⏰ acorda '+clock(wake);blk.children[1].textContent=aula?'😴 '+span(dur)+' de sono':'👆 arraste! (ou puxe as pontas)';
   gain.style.display=g>0.01?'flex':'none';place(gain,idealBed,Math.max(0,g));gain.textContent=g>0.3?'🎮 noite ganha':'';
   lost.style.display=(!aula&&l>0.01)?'flex':'none';place(lost,D0,l);lost.textContent=l>0.4?'☀️ dia perdido':'';
@@ -209,10 +212,11 @@ function render(){
   $('lLost').textContent=aula?'😴 sono perdido':'😢 dia perdido';$('wkT').textContent=clock(WA);
   $('foot').textContent=aula?'A linha branca é a hora certa de ir dormir para acordar descansada. Quanto mais tarde você dorme, menos horas de sono tem e mais cansada acorda.':'A linha branca é a hora certa de ir dormir para acordar às 6h30, com o sol. A partir das 10h da manhã, cada minuto que você dorme a mais sai do seu dia.';
   try{localStorage.setItem('sono-wa',WA)}catch(e){}
-  var fi=FACES.findIndex(function(f){return g<=f[0]});
+  var FS=aula?FACES:FACESL,fx=aula?g:l,fi=FS.findIndex(function(f){return fx<=f[0]});
   $('msg').textContent=fi==0?(aula?(g<-0.01?'Foi dormir cedo, vai acordar com a bateria cheia! 🔋':'Hora certa! Você dorme o que precisa e acorda com energia de sobra. 🎉'):(g<-0.01?'Foi dormir cedo e acorda antes do sol. Dia inteiro pra você! 🎉':'Hora certa! Você acorda cheia de energia e tem o dia inteiro. 🎉')):(aula?MSGA:MSGS)[fi];
   $('durT').textContent=span(dur);
-  $('face').textContent=FACES.find(function(f){return g<=f[0]})[1];
+  $('face').textContent=FS[fi][1];if(!aula)$('msg').textContent=MSGL[fi];
+  var wr=!aula&&dur<9;$('warn').hidden=!wr;if(wr)$('warn').textContent='⚠️ Dormiu pouco: menos de 9h de sono é preocupante';
 }
 var p0,b0,d0,w0,md;
 blk.addEventListener('pointerdown',function(e){var r=blk.getBoundingClientRect(),a=H?e.clientX-r.left:e.clientY-r.top,n=H?r.width:r.height;var E=22*parseFloat(getComputedStyle(document.documentElement).fontSize)/16;md=a<E?'a':(n-a<E?'z':'m');p0=H?e.clientX:e.clientY;b0=bed;d0=dur;w0=WA;if(md=='m'&&mode!='aula')blk.classList.add('mv');blk.setPointerCapture(e.pointerId)});
@@ -224,8 +228,8 @@ blk.addEventListener('pointermove',function(e){
     else{bed=Math.min(WA-3,Math.max(0,WA-12,sn(b0+d)))}
   }else{
     if(md=='m'){bed=Math.min(24-dur,Math.max(0,sn(b0+d)))}
-    else if(md=='a'){var wk=b0+d0,nb=Math.min(wk-8,Math.max(0,wk-12,sn(b0+d)));bed=nb;dur=wk-nb}
-    else{var nw=Math.min(24,b0+12,Math.max(b0+8,sn(b0+d0+d)));dur=nw-b0}
+    else if(md=='a'){var wk=b0+d0,nb=Math.min(wk-6,Math.max(0,wk-12,sn(b0+d)));bed=nb;dur=wk-nb}
+    else{var nw=Math.min(24,b0+12,Math.max(b0+6,sn(b0+d0+d)));dur=nw-b0}
     $('dur').value=dur;
   }
   render()});

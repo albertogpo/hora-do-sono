@@ -20,10 +20,10 @@ No topo, dois botões trocam o modo do dia:
 |---|---|---|
 | **Acordar** | Sempre no mesmo horário (padrão 7h, dá para ajustar de 5h a 9h) | Depende de quanto ela dorme |
 | **O que muda** | Dormir mais tarde **encurta o sono** | Dormir mais tarde **empurra o acordar** |
-| **Duração do sono** | De 3h a 12h | De 8h a 12h (padrão 10h30) |
+| **Duração do sono** | De 3h a 12h | De 6h a 12h (padrão 10h30) |
 | **Meta** | 10h30 de sono | Acordar às 6h30 |
 | **Dia perdido** | Não se aplica | Só conta depois das 10h |
-| **Cor do bloco** | 🟢 verde → 🟡 amarelo → 🔴 vermelho, conforme o sono encurta | Roxo |
+| **Cor do bloco** | 🟢 → 🟡 → 🔴 conforme o sono encurta em relação aos 10h30 | 🟢 → 🟡 → 🔴 pela duração do sono: verde a partir de 10h30, amarelo perto de 9h, vermelho abaixo de 7h30 |
 
 > No dia de aula, em vez de "dia perdido", o app mostra **"sono perdido"**: cada hora ganha de noite é uma hora a menos de sono.
 
@@ -33,9 +33,11 @@ Quatro cards mostram, em tempo real: hora de dormir, hora de acordar, **horas de
 
 ### 😴 A carinha
 
-O mascote reage ao atraso para dormir, e a frase ao lado muda junto:
+O mascote mede coisas diferentes em cada modo, e a frase ao lado muda junto.
 
-| Atraso | Carinha |
+**🏫 Dia de aula: cansaço.** Como ela sempre acorda no mesmo horário, o que pesa é quantas horas de sono faltam em relação aos 10h30.
+
+| Sono que falta | Carinha |
 |---|---|
 | até 15 min | 🥳 |
 | até 1h | 😊 |
@@ -43,6 +45,19 @@ O mascote reage ao atraso para dormir, e a frase ao lado muda junto:
 | 2h a 3h | 🥱 |
 | 3h a 4h | 😫 |
 | mais de 4h | 😭 |
+
+**🏖️ Dia sem aula: dia perdido.** Aqui o que pesa é quanto do dia passou enquanto ela ainda dormia, contando a partir das 10h.
+
+| Dia perdido | Carinha |
+|---|---|
+| até 15 min | 🥳 |
+| até 1h | 😊 |
+| até 2h | 😕 |
+| 2h a 3h | 😟 |
+| 3h a 4h | 😢 |
+| mais de 4h | 😭 |
+
+**O sono no dia sem aula:** é mostrado à parte, pela cor do bloco e do card "horas de sono". Se ela dormir **menos de 9h**, aparece também o aviso "⚠️ Dormiu pouco". Assim dormir 12h e acordar tarde perde dia, mas não preocupa, e dormir pouco e acordar cedo não perde dia, mas preocupa.
 
 ### 👆 Arrastar de verdade
 
